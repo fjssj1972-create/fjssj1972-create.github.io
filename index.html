@@ -347,20 +347,34 @@ section{max-width:var(--max);margin:0 auto;padding:0 22px}
 .group h3::after{content:"";flex:1;height:1px;background:var(--line-soft);transform:translateY(-4px)}
 .items{margin-top:10px}
 .item{
+  display:grid;grid-template-columns:68px minmax(0,1fr);column-gap:12px;
+  padding:11px 0;border-bottom:1px dotted var(--line-soft);
+  align-items:center;
+}
+.item-thumb{
+  width:68px;height:68px;border-radius:12px;object-fit:cover;
+  background:var(--ground-2);border:1px solid var(--line-soft);
+}
+.item-body{min-width:0}
+.item-row{
   display:grid;grid-template-columns:minmax(0,auto) 1fr auto;column-gap:8px;
-  padding:9px 0;border-bottom:1px dotted var(--line-soft);
   align-items:baseline;
 }
-.item-name{font-weight:600;font-size:1rem;min-width:0;overflow-wrap:break-word}
+.item-name{font-weight:600;font-size:.95rem;min-width:0;overflow-wrap:break-word}
 .item-dots{border-bottom:1px dotted var(--line);height:.62em;transform:translateY(-1px)}
 .item-price{
-  font-variant-numeric:tabular-nums;font-weight:600;font-size:1rem;white-space:nowrap;
+  font-variant-numeric:tabular-nums;font-weight:600;font-size:.95rem;white-space:nowrap;
 }
 .item-price small{font-size:.82em;font-weight:500;color:var(--ink-soft);margin-left:1px}
 .item-desc{
-  grid-column:1 / -1;font-size:.88rem;color:var(--ink-soft);margin-top:2px;
+  display:block;font-size:.86rem;line-height:1.55;color:var(--ink-soft);margin-top:3px;
 }
 .tags{display:inline-flex;gap:5px;margin-left:6px;vertical-align:2px}
+@media (min-width:600px){
+  .item{grid-template-columns:84px minmax(0,1fr);column-gap:14px;padding:12px 0}
+  .item-thumb{width:84px;height:84px}
+  .item-name,.item-price{font-size:1rem}
+}
 .tag{
   font-family:Pretendard,sans-serif;font-style:normal;font-size:.7rem;font-weight:600;
   letter-spacing:.02em;padding:2px 6px;border-radius:2px;line-height:1.4;
@@ -659,70 +673,125 @@ section{scroll-margin-top:64px}
         <h3>덮밥 <span class="cnt">11</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">큐브스테이크덮밥<span class="tags"><em class="tag hit">인기</em><em class="tag">대표</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">13,900<small>원</small></span>
-            <span class="item-desc">주문 즉시 그릴링한 큐브 스테이크와 함께 먹는 담백한 덮밥</span>
+            <img class="item-thumb" src="images/menu/cube-steak.jpg" alt="큐브스테이크덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">큐브스테이크덮밥<span class="tags"><em class="tag hit">인기</em><em class="tag">대표</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">13,900<small>원</small></span>
+              </div>
+              <span class="item-desc">센 불에 볶아 불향 가득, 육즙 터지는 큐브스테이크 덮밥</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">매콤항정살덮밥<span class="tags"><em class="tag">대표</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,900<small>원</small></span>
-            <span class="item-desc">부드러운 특수부위 항정살을 매콤한 특제소스로 구워낸 덮밥</span>
+            <img class="item-thumb" src="images/menu/spicy-hangjeong.jpg" alt="매콤항정살덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">매콤항정살덮밥<span class="tags"><em class="tag">대표</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,900<small>원</small></span>
+              </div>
+              <span class="item-desc">쫄깃 고소한 항정살에 매콤 특제소스, 밥 한 공기 순삭 덮밥</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">한우대창덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,900<small>원</small></span>
-            <span class="item-desc">탱글탱글한 식감, 불향과 매콤한 양념이 어우러진 덮밥</span>
+            <img class="item-thumb" src="images/menu/hanwoo-daechang.jpg" alt="한우대창덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">한우대창덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,900<small>원</small></span>
+              </div>
+              <span class="item-desc">고소 쫄깃 한우대창에 매콤소스, 상큼한 양파로 깔끔하게</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">고기듬뿍덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">10,900<small>원</small></span>
-            <span class="item-desc">고기를 넉넉히 올려 특제소스로 직화한 별미 덮밥</span>
+            <img class="item-thumb" src="images/menu/meat-heavy.jpg" alt="고기듬뿍덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">고기듬뿍덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">10,900<small>원</small></span>
+              </div>
+              <span class="item-desc">부드러운 돼지목심이 한가득! 고기 맛 제대로 든든한 덮밥</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돼지갈비양념덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">10,900<small>원</small></span>
-            <span class="item-desc">특제 갈비양념으로 맛을 낸 야들야들 쫀득한 덮밥</span>
+            <img class="item-thumb" src="images/menu/pork-rib.jpg" alt="돼지갈비양념덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돼지갈비양념덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">10,900<small>원</small></span>
+              </div>
+              <span class="item-desc">달콤짭짤 돼지갈비 양념 고기를 밥 위에 한가득</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">매운부타덮밥<span class="tags"><em class="tag new">신규</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,900<small>원</small></span>
-            <span class="item-desc">매운맛 3단계 · 매콤한 돼지고기를 올린 덮밥</span>
+            <img class="item-thumb" src="images/menu/spicy-buta.jpg" alt="매운부타덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">매운부타덮밥<span class="tags"><em class="tag new">신규</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,900<small>원</small></span>
+              </div>
+              <span class="item-desc">화끈한 매운 소스 + 불향 가득 돼지고기, 매운맛 러버 추천</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">연어덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">15,900<small>원</small></span>
-            <span class="item-desc">노르웨이산 생연어를 올린 연어덮밥</span>
+            <img class="item-thumb" src="images/menu/salmon.jpg" alt="연어덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">연어덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">15,900<small>원</small></span>
+              </div>
+              <span class="item-desc">직접 숙성한 연어를 도톰하게! 노른자에 톡 찍어 고소하게</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">새우장덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">13,900<small>원</small></span>
-            <span class="item-desc">새우장의 짭조름함이 매력적인 덮밥</span>
+            <img class="item-thumb" src="images/menu/shrimp-jang.jpg" alt="새우장덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">새우장덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">13,900<small>원</small></span>
+              </div>
+              <span class="item-desc">12시간 숙성한 비법 간장 새우장, 탱글한 새우가 한가득</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">연어새우장덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,900<small>원</small></span>
-            <span class="item-desc">연어와 새우장을 함께 올린 덮밥</span>
+            <img class="item-thumb" src="images/menu/salmon-shrimp.jpg" alt="연어새우장덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">연어새우장덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,900<small>원</small></span>
+              </div>
+              <span class="item-desc">숙성 연어 + 탱글 새우장, 두 가지 맛을 한 그릇에</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">치킨마요덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">9,900<small>원</small></span>
-            <span class="item-desc">바삭하게 튀겨낸 순살치킨을 푸짐하게 올린 덮밥</span>
+            <img class="item-thumb" src="images/menu/chicken-mayo.jpg" alt="치킨마요덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">치킨마요덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">9,900<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 닭튀김 + 고소한 마요소스, 남녀노소 모두의 맛</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">규동</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">10,900<small>원</small></span>
-            <span class="item-desc">우삼겹을 듬뿍 올리고 노른자를 더한 일본식 규동</span>
+            <img class="item-thumb" src="images/menu/gyudon.jpg" alt="규동" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">규동</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">10,900<small>원</small></span>
+              </div>
+              <span class="item-desc">달콤짭짤 양념 우삼겹 한가득 + 노른자, 정통 일본식 규동</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -731,64 +800,114 @@ section{scroll-margin-top:64px}
         <h3>덮밥 정식 <span class="cnt">10</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">큐브스테이크덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/cube-steak-set.jpg" alt="큐브스테이크덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">큐브스테이크덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,900<small>원</small></span>
+              </div>
+              <span class="item-desc">센 불에 볶아 불향 가득, 육즙 터지는 큐브스테이크 덮밥. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">매콤항정살덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/hangjeong-set.jpg" alt="매콤항정살덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">매콤항정살덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,900<small>원</small></span>
+              </div>
+              <span class="item-desc">쫄깃 고소한 항정살에 매콤 특제소스, 밥 한 공기 순삭 덮밥. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">한우대창덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">17,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/hanwoo-daechang-set.jpg" alt="한우대창덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">한우대창덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">17,900<small>원</small></span>
+              </div>
+              <span class="item-desc">고소 쫄깃 한우대창에 매콤소스, 상큼한 양파로 깔끔하게. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">고기듬뿍덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">13,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/meat-heavy-set.jpg" alt="고기듬뿍덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">고기듬뿍덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">13,900<small>원</small></span>
+              </div>
+              <span class="item-desc">부드러운 돼지목심이 한가득! 고기 맛 제대로 든든한 덮밥. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돼지갈비양념덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">13,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/pork-rib-set.jpg" alt="돼지갈비양념덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돼지갈비양념덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">13,900<small>원</small></span>
+              </div>
+              <span class="item-desc">달콤짭짤 돼지갈비 양념 고기를 밥 위에 한가득. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">매운부타덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/spicy-buta-set.jpg" alt="매운부타덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">매운부타덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,900<small>원</small></span>
+              </div>
+              <span class="item-desc">화끈한 매운 소스 + 불향 가득 돼지고기, 매운맛 러버 추천. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">연어덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">18,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/salmon-set.jpg" alt="연어덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">연어덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">18,900<small>원</small></span>
+              </div>
+              <span class="item-desc">직접 숙성한 연어를 도톰하게! 노른자에 톡 찍어 고소하게. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">새우장덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/shrimp-jang-set.jpg" alt="새우장덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">새우장덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,900<small>원</small></span>
+              </div>
+              <span class="item-desc">12시간 숙성한 비법 간장 새우장, 탱글한 새우가 한가득. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">연어새우장덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">17,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/salmon-shrimp-set.jpg" alt="연어새우장덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">연어새우장덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">17,900<small>원</small></span>
+              </div>
+              <span class="item-desc">숙성 연어 + 탱글 새우장, 두 가지 맛을 한 그릇에. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">치킨마요덮밥정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">12,900<small>원</small></span>
-            <span class="item-desc">덮밥 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/chicken-mayo-set.jpg" alt="치킨마요덮밥정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">치킨마요덮밥정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">12,900<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 닭튀김 + 고소한 마요소스, 남녀노소 모두의 맛. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -797,52 +916,103 @@ section{scroll-margin-top:64px}
         <h3>라멘 · 소바 <span class="cnt">9</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">카라이라멘<span class="tags"><em class="tag">대표</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,000<small>원</small></span>
-            <span class="item-desc">고추기름으로 칼칼한 감칠맛을 낸 매운 라멘 (매운맛 1단계)</span>
+            <img class="item-thumb" src="images/menu/karai-ramen.jpg" alt="카라이라멘" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">카라이라멘<span class="tags"><em class="tag">대표</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,000<small>원</small></span>
+              </div>
+              <span class="item-desc">진한 돈코츠 육수에 수제 양념장, 진하고 매콤한 라멘</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돈코츠라멘</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,000<small>원</small></span>
-            <span class="item-desc">담백하면서도 묵직한 육수를 가득 담은 라멘</span>
+            <img class="item-thumb" src="images/menu/tonkotsu-ramen.jpg" alt="돈코츠라멘" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돈코츠라멘</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,000<small>원</small></span>
+              </div>
+              <span class="item-desc">진하고 고소한 돈코츠 육수에 차슈, 간장 숙성 계란까지</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">마제소바<span class="tags"><em class="tag">대표</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,900<small>원</small></span>
-            <span class="item-desc">고명과 특제소스로 비벼 먹는 일본식 비빔면</span>
+            <img class="item-thumb" src="images/menu/maze-soba.jpg" alt="마제소바" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">마제소바<span class="tags"><em class="tag">대표</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,900<small>원</small></span>
+              </div>
+              <span class="item-desc">비법 민찌 + 특제소스 + 신선한 야채, 탱글한 면에 비벼 먹는 맛</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">카라이라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,000<small>원</small></span>
+            <img class="item-thumb" src="images/menu/karai-ramen-katsu-set.jpg" alt="카라이라멘 정식 돈카츠" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">카라이라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,000<small>원</small></span>
+              </div>
+              <span class="item-desc">진한 돈코츠 육수에 수제 양념장, 진하고 매콤한 라멘. 바삭한 돈카츠까지 함께 즐기는 든든한 정식</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">카라이라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">15,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/karai-ramen-chicken-set.jpg" alt="카라이라멘 정식 닭튀김 5pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">카라이라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">15,500<small>원</small></span>
+              </div>
+              <span class="item-desc">진한 돈코츠 육수에 수제 양념장, 진하고 매콤한 라멘. 바삭한 닭튀김까지 함께 즐기는 든든한 정식</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돈코츠라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,000<small>원</small></span>
+            <img class="item-thumb" src="images/menu/tonkotsu-ramen-katsu-set.jpg" alt="돈코츠라멘 정식 돈카츠" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돈코츠라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,000<small>원</small></span>
+              </div>
+              <span class="item-desc">진하고 고소한 돈코츠 육수에 차슈, 간장 숙성 계란까지. 바삭한 돈카츠까지 함께 즐기는 든든한 정식</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돈코츠라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">15,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/tonkotsu-ramen-chicken-set.jpg" alt="돈코츠라멘 정식 닭튀김 5pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돈코츠라멘 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">15,500<small>원</small></span>
+              </div>
+              <span class="item-desc">진하고 고소한 돈코츠 육수에 차슈, 간장 숙성 계란까지. 바삭한 닭튀김까지 함께 즐기는 든든한 정식</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">마제소바 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,900<small>원</small></span>
+            <img class="item-thumb" src="images/menu/maze-soba-katsu-set.jpg" alt="마제소바 정식 돈카츠" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">마제소바 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,900<small>원</small></span>
+              </div>
+              <span class="item-desc">비법 민찌 + 특제소스 + 신선한 야채, 탱글한 면에 비벼 먹는 맛. 바삭한 돈카츠까지 함께 즐기는 든든한 정식</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">마제소바 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,400<small>원</small></span>
+            <img class="item-thumb" src="images/menu/maze-soba-chicken-set.jpg" alt="마제소바 정식 닭튀김 5pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">마제소바 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,400<small>원</small></span>
+              </div>
+              <span class="item-desc">비법 민찌 + 특제소스 + 신선한 야채, 탱글한 면에 비벼 먹는 맛. 바삭한 닭튀김까지 함께 즐기는 든든한 정식</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -851,36 +1021,70 @@ section{scroll-margin-top:64px}
         <h3>우동 <span class="cnt">6</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">후쿠오카우동</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">9,500<small>원</small></span>
-            <span class="item-desc">가쓰오 국물에 야채튀김 · 찌꾸와 · 꼬치어묵을 넣은 우동</span>
+            <img class="item-thumb" src="images/menu/fukuoka-udon.jpg" alt="후쿠오카우동" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">후쿠오카우동</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">9,500<small>원</small></span>
+              </div>
+              <span class="item-desc">가쓰오 국물에 야채튀김 · 찌꾸와 · 꼬치어묵을 넣은 우동</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">얼큰후쿠오카우동</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">9,500<small>원</small></span>
-            <span class="item-desc">칼칼하고 시원한 국물의 얼큰 우동</span>
+            <img class="item-thumb" src="images/menu/spicy-fukuoka-udon.jpg" alt="얼큰후쿠오카우동" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">얼큰후쿠오카우동</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">9,500<small>원</small></span>
+              </div>
+              <span class="item-desc">칼칼하고 시원한 국물의 얼큰 우동</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/fukuoka-udon-katsu-set.jpg" alt="후쿠오카우동 정식 돈카츠" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,500<small>원</small></span>
+              </div>
+              <span class="item-desc">가쓰오 국물 후쿠오카우동에 바삭한 돈카츠를 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,000<small>원</small></span>
+            <img class="item-thumb" src="images/menu/fukuoka-udon-chicken-set.jpg" alt="후쿠오카우동 정식 닭튀김 5pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,000<small>원</small></span>
+              </div>
+              <span class="item-desc">가쓰오 국물 후쿠오카우동에 바삭한 닭튀김을 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">얼큰후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/spicy-fukuoka-udon-katsu-set.jpg" alt="얼큰후쿠오카우동 정식 돈카츠" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">얼큰후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">돈카츠</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,500<small>원</small></span>
+              </div>
+              <span class="item-desc">칼칼한 얼큰후쿠오카우동에 바삭한 돈카츠를 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">얼큰후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,000<small>원</small></span>
+            <img class="item-thumb" src="images/menu/spicy-fukuoka-udon-chicken-set.jpg" alt="얼큰후쿠오카우동 정식 닭튀김 5pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">얼큰후쿠오카우동 정식 <span style="font-weight:500;color:var(--ink-soft)">닭튀김 5pcs</span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,000<small>원</small></span>
+              </div>
+              <span class="item-desc">칼칼한 얼큰후쿠오카우동에 바삭한 닭튀김을 더한 든든한 한 상</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -889,40 +1093,70 @@ section{scroll-margin-top:64px}
         <h3>카레 <span class="cnt">6</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">고기듬뿍카레덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">12,900<small>원</small></span>
-            <span class="item-desc">고기를 넉넉히 올린 일본식 카레 덮밥</span>
+            <img class="item-thumb" src="images/menu/meat-curry.jpg" alt="고기듬뿍카레덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">고기듬뿍카레덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">12,900<small>원</small></span>
+              </div>
+              <span class="item-desc">불향 가득 볶은 목심 듬뿍! 고기 풍성한 핵밥 카레</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돈카츠카레덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">13,900<small>원</small></span>
-            <span class="item-desc">두툼하고 바삭한 돈카츠 위에 진한 카레를 듬뿍</span>
+            <img class="item-thumb" src="images/menu/katsu-curry.jpg" alt="돈카츠카레덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돈카츠카레덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">13,900<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 등심돈까스 듬뿍! 부드러운 핵밥 카레와 찰떡궁합</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">닭튀김카레덮밥</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,900<small>원</small></span>
-            <span class="item-desc">바삭한 닭튀김과 매콤한 카레의 조합</span>
+            <img class="item-thumb" src="images/menu/chicken-curry.jpg" alt="닭튀김카레덮밥" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">닭튀김카레덮밥</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,900<small>원</small></span>
+              </div>
+              <span class="item-desc">부드러운 핵밥 카레 위에 바삭한 닭튀김, 식감까지 풍성하게</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">고기듬뿍카레덮밥 정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">15,900<small>원</small></span>
-            <span class="item-desc">카레 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/meat-curry-set.jpg" alt="고기듬뿍카레덮밥 정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">고기듬뿍카레덮밥 정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">15,900<small>원</small></span>
+              </div>
+              <span class="item-desc">불향 가득 볶은 목심 듬뿍! 고기 풍성한 핵밥 카레. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">돈카츠카레덮밥 정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">16,900<small>원</small></span>
-            <span class="item-desc">카레 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/katsu-curry-set.jpg" alt="돈카츠카레덮밥 정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">돈카츠카레덮밥 정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16,900<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 등심돈까스 듬뿍! 부드러운 핵밥 카레와 찰떡궁합. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">닭튀김카레덮밥 정식</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">14,900<small>원</small></span>
-            <span class="item-desc">카레 + 기본찬 + 닭튀김 2pcs + 미니우동</span>
+            <img class="item-thumb" src="images/menu/chicken-curry-set.jpg" alt="닭튀김카레덮밥 정식" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">닭튀김카레덮밥 정식</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14,900<small>원</small></span>
+              </div>
+              <span class="item-desc">부드러운 핵밥 카레 위에 바삭한 닭튀김, 식감까지 풍성하게. 바삭한 닭튀김과 미니우동까지 더한 든든한 한 상</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -931,16 +1165,26 @@ section{scroll-margin-top:64px}
         <h3>돈까스 <span class="cnt">2</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">경양식왕돈까스<span class="tags"><em class="tag">대표</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,900<small>원</small></span>
-            <span class="item-desc">갓 튀겨낸 바삭한 왕돈까스에 향긋한 경양식 소스</span>
+            <img class="item-thumb" src="images/menu/kyungyang-katsu.jpg" alt="경양식왕돈까스" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">경양식왕돈까스<span class="tags"><em class="tag">대표</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,900<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 왕돈까스에 진한 데미그라스 소스 듬뿍, 추억의 경양식</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">매운경양식왕돈까스<span class="tags"><em class="tag new">신규</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">11,900<small>원</small></span>
-            <span class="item-desc">매운맛 3단계 · 매콤한 소스로 즐기는 왕돈까스</span>
+            <img class="item-thumb" src="images/menu/spicy-kyungyang-katsu.jpg" alt="매운경양식왕돈까스" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">매운경양식왕돈까스<span class="tags"><em class="tag new">신규</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11,900<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 왕돈까스에 강렬하게 매콤한 비법소스, 중독성 주의</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -949,44 +1193,92 @@ section{scroll-margin-top:64px}
         <h3>사이드 <span class="cnt">8</span></h3>
         <ul class="items">
           <li class="item">
-            <span class="item-name">미니돈까스</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">5,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/mini-katsu.jpg" alt="미니돈까스" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">미니돈까스</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">5,500<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭하게 튀겨낸 한입 크기, 부담 없이 든든한 미니돈까스</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">매운미니돈까스<span class="tags"><em class="tag new">신규</em></span></span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">5,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/spicy-mini-katsu.jpg" alt="매운미니돈까스" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">매운미니돈까스<span class="tags"><em class="tag new">신규</em></span></span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">5,500<small>원</small></span>
+              </div>
+              <span class="item-desc">작지만 중독적인 매운맛! 바삭한 미니돈까스 + 디진다소스</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">닭튀김 5pcs</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">4,900<small>원</small></span>
+            <img class="item-thumb" src="images/menu/fried-chicken.jpg" alt="닭튀김 5pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">닭튀김 5pcs</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">4,900<small>원</small></span>
+              </div>
+              <span class="item-desc">겉바속촉 한입 닭튀김 5개, 간식으로도 안주로도 딱</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">새우튀김</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">4,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/shrimp-fry.jpg" alt="새우튀김" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">새우튀김</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">4,500<small>원</small></span>
+              </div>
+              <span class="item-desc">탱글한 새우를 바삭하게 튀겨낸 새우튀김</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">감자고로케 3pcs</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">3,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/potato-croquette.jpg" alt="감자고로케 3pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">감자고로케 3pcs</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">3,500<small>원</small></span>
+              </div>
+              <span class="item-desc">바삭한 튀김옷 속 부드러운 감자가 가득, 감자고로케 3개</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">미니오꼬노미야끼 2pcs</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">3,000<small>원</small></span>
+            <img class="item-thumb" src="images/menu/mini-okonomiyaki.jpg" alt="미니오꼬노미야끼 2pcs" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">미니오꼬노미야끼 2pcs</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">3,000<small>원</small></span>
+              </div>
+              <span class="item-desc">풍부한 감칠맛과 깊은 풍미, 한입에 즐기는 미니 오꼬노미야끼 2개</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">미니우동</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">2,500<small>원</small></span>
+            <img class="item-thumb" src="images/menu/mini-udon.jpg" alt="미니우동" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">미니우동</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">2,500<small>원</small></span>
+              </div>
+              <span class="item-desc">깊은 가쓰오 국물에 쫄깃한 면, 따뜻하게 곁들이는 미니우동</span>
+            </div>
           </li>
           <li class="item">
-            <span class="item-name">미니카레</span>
-            <span class="item-dots" aria-hidden="true"></span>
-            <span class="item-price">4,000<small>원</small></span>
+            <img class="item-thumb" src="images/menu/mini-curry.jpg" alt="미니카레" width="84" height="84" loading="lazy" decoding="async">
+            <div class="item-body">
+              <div class="item-row">
+                <span class="item-name">미니카레</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">4,000<small>원</small></span>
+              </div>
+              <span class="item-desc">부담 없이 곁들이기 좋은 부드러운 미니카레</span>
+            </div>
           </li>
         </ul>
       </div>
