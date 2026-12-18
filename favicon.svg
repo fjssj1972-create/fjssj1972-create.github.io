@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#A31D2C"/>
+  <text x="32" y="29" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="700" fill="#FBF3E6">核</text>
+  <text x="32" y="54" text-anchor="middle" font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="23" font-weight="700" fill="#FBF3E6">飯</text>
+</svg>
